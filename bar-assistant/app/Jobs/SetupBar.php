@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Kami\Cocktail\Jobs;
+
+use Illuminate\Support\Facades\Storage;
+use Kami\Cocktail\External\BarOptionsEnum;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Kami\Cocktail\External\Import\FromDataPack;
+use Kami\Cocktail\External\Import\DataPackMediaMode;
+
+class SetupBar implements ShouldQueue
+{
+    use \Illuminate\Foundation\Queue\Queueable;
+
+    public function __construct(
+        private readonly int $barId,
+        private readonly int $userId,
+        private ?BarOptionsEnum $barOptions = null,
+    ) {
+    }
+
+    /**
+     * Execute the job.
+     */
+    public function handle(FromDataPack $import): void
+    {
+        $dataDisk = Storage::disk('data-files');
+
+        $import->process($dataDisk, $this->barId, $this->userId, $this->barOptions, DataPackMediaMode::StarterCatalog);
+    }
+}

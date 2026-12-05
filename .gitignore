@@ -1,0 +1,17 @@
+# Local secrets & SSL certificates (NEVER commit)
+.env
+certs/*.pem
+certs/*.key
+certs/*.crt
+
+# Dependencies & build outputs
+node_modules/
+vue-salt-rim/node_modules/
+vue-salt-rim/dist/
+bar-assistant/vendor/
+bar-assistant/storage/bar-assistant/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

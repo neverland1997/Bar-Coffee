@@ -1,0 +1,57 @@
+services:
+  bar-coffee:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bar_coffee_app
+    restart: unless-stopped
+    depends_on:
+      - meilisearch
+      - redis
+    ports:
+      # 对外仅暴露 1443 HTTPS 端口，无需额外反代
+      - "${HTTPS_PORT:-1443}:8443"
+    environment:
+      APP_URL: "https://${APP_DOMAIN}:${HTTPS_PORT:-1443}"
+      APP_ENV: "production"
+      APP_DEBUG: "false"
+      DEFAULT_LOCALE: "zh-CN"
+      ALLOW_REGISTRATION: "${ALLOW_REGISTRATION:-true}"
+      ENABLE_BILLING: "false"
+      # 后端内置 Nginx 直接加载你的阿里云域名 SSL 证书
+      SSL_MODE: "full"
+      SSL_CERTIFICATE_FILE: "/etc/ssl/certs/bar-coffee.pem"
+      SSL_PRIVATE_KEY_FILE: "/etc/ssl/private/bar-coffee.key"
+      # 内部服务连接（不对外暴露端口）
+      MEILISEARCH_HOST: "http://meilisearch:7700"
+      MEILISEARCH_KEY: "${MEILI_MASTER_KEY}"
+      REDIS_HOST: "redis"
+      CACHE_STORE: "redis"
+      QUEUE_CONNECTION: "redis"
+    volumes:
+      - bar_coffee_data:/var/www/cocktails/storage/bar-assistant
+      # 将阿里云下载的 Nginx 格式证书放到 ./certs/ 目录
+      - ./certs/fullchain.pem:/etc/ssl/certs/bar-coffee.pem:ro
+      - ./certs/privkey.key:/etc/ssl/private/bar-coffee.key:ro
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.12
+    container_name: bar_coffee_meilisearch
+    restart: unless-stopped
+    environment:
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_ENV: "production"
+      MEILI_MASTER_KEY: "${MEILI_MASTER_KEY}"
+    volumes:
+      - meilisearch_data:/meili_data
+
+  redis:
+    image: redis:7-alpine
+    container_name: bar_coffee_redis
+    restart: unless-stopped
+    environment:
+      ALLOW_EMPTY_PASSWORD: "yes"
+
+volumes:
+  bar_coffee_data:
+  meilisearch_data:
