@@ -20,10 +20,9 @@ final readonly class RegisterUserService
 
     public function register(RegisterRequest $registerRequest): User
     {
-        $registrationsEnabled = config('bar-assistant.allow_registration');
         $newAccountsRequireConfirmation = config('bar-assistant.mail_require_confirmation');
 
-        if ($registrationsEnabled === false) {
+        if (!RegistrationGate::allowsPublicRegistration()) {
             throw new \Exception('Registrations are disabled');
         }
 

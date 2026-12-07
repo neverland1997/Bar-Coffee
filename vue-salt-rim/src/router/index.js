@@ -307,12 +307,24 @@ router.beforeEach(async (to) => {
     const requiresAuth = to.meta.requiresAuth ?? true;
     const requiresBar = to.meta.requiresBar ?? false;
     const appState = new AppState();
-    const registrationAllowed = window.srConfig.ALLOW_REGISTRATION && window.srConfig.ALLOW_REGISTRATION === "false" ? false : true;
 
-    if (!registrationAllowed && to.name == "register") {
-        return {
-            path: "/login",
-        };
+    if (to.name == "register") {
+        let registrationAllowed = window.srConfig.ALLOW_REGISTRATION !== "false";
+        try {
+            const { default: BarAssistantClient } = await import("@/api/BarAssistantClient");
+            const server = (await BarAssistantClient.getServerVersion())?.data;
+            if (typeof server?.is_registration_enabled === "boolean") {
+                registrationAllowed = server.is_registration_enabled;
+            }
+        } catch {
+            // Keep config fallback when the API is unreachable.
+        }
+
+        if (!registrationAllowed) {
+            return {
+                path: "/login",
+            };
+        }
     }
 
     if (requiresBar && !appState.bar.id) {

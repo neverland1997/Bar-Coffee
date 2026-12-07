@@ -78,7 +78,7 @@ Here's a list of interesting environment variables you can set to configure Bar 
 |REDIS_HOST|127.0.0.1|The Redis host.|
 |CACHE_DRIVER|redis|The cache driver to use (`file` or `redis`).|
 |SESSION_DRIVER|redis|The session driver to use (`file` or `redis`).|
-|ALLOW_REGISTRATION|true|Allow or disallow user registration.|
+|ALLOW_REGISTRATION|false|Allow anonymous self-registration. Keep false for private household use; first-admin bootstrap still works when zero users exist.|
 |AUTH_TOKEN_EXPIRATION_DAYS|14|Number of days login tokens remain valid. Set to `0` or a negative value to disable expiration.|
 |MAIL_REQUIRE_CONFIRMATION|false|Require email confirmation for new user registrations.|
 |MAIL_RESET_URL||URL template for password reset links. Use `[token]` in the URL.|

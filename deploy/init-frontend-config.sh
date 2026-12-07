@@ -10,6 +10,6 @@ window.srConfig.DEFAULT_LOCALE = "${DEFAULT_LOCALE:-zh-CN}";
 window.srConfig.ENV = "production";
 window.srConfig.MAILS_ENABLED = false;
 window.srConfig.BILLING_ENABLED = false;
-window.srConfig.ALLOW_REGISTRATION = "${ALLOW_REGISTRATION:-true}";
+window.srConfig.ALLOW_REGISTRATION = "${ALLOW_REGISTRATION:-false}";
 window.srConfig.REDIRECT_TO_SSO = false;
 EOF

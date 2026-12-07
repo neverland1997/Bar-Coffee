@@ -14,4 +14,10 @@ class UserRequest
 
     #[OAT\Property(type: 'string', format: 'email', maxLength: 255, example: 'admin@example.com')]
     public string $email;
+
+    #[OAT\Property(type: 'string', maxLength: 255, example: 'Household Member', description: 'Required when creating a new account that does not already exist')]
+    public ?string $name = null;
+
+    #[OAT\Property(type: 'string', format: 'password', minLength: 5, maxLength: 255, example: 'password', description: 'Required when creating a new account that does not already exist')]
+    public ?string $password = null;
 }

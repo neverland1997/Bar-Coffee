@@ -21,6 +21,7 @@ use Kami\Cocktail\Http\Resources\TokenResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Kami\Cocktail\Http\Requests\RegisterRequest;
 use Kami\Cocktail\Services\Auth\RegisterUserService;
+use Kami\Cocktail\Services\Auth\RegistrationGate;
 use Kami\Cocktail\Http\Requests\ResetPasswordRequest;
 use Kami\Cocktail\Http\Requests\ForgotPasswordRequest;
 use Kami\Cocktail\OpenAPI\Schemas\RegisterRequest as SchemaRegisterRequest;
@@ -114,7 +115,7 @@ class AuthController extends Controller
     #[BAO\RateLimitResponse]
     public function register(RegisterUserService $registerService, RegisterRequest $req): Response
     {
-        if (config('bar-assistant.allow_registration') === false) {
+        if (!RegistrationGate::allowsPublicRegistration()) {
             abort(404, 'Registrations are disabled.');
         }
 

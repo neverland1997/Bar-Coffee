@@ -9,15 +9,18 @@ use Illuminate\Http\Response;
 use Kami\Cocktail\Models\User;
 use OpenApi\Attributes as OAT;
 use Kami\Cocktail\OpenAPI as BAO;
+use Illuminate\Support\Facades\Hash;
 use Kami\Cocktail\Models\BarMembership;
 use Kami\Cocktail\Http\Requests\UserRequest;
 use BarAssistant\Application\Bar\MemberService;
+use BarAssistant\Application\User\UserService;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Kami\Cocktail\Http\Resources\MemberResource;
 use Kami\Cocktail\Http\Requests\UpdateMemberRequest;
 use BarAssistant\Application\Bar\DTO\CreateMemberRequest;
 use BarAssistant\Application\Bar\DTO\RemoveMemberRequest;
 use BarAssistant\Application\Bar\DTO\ChangeMemberRoleRequest;
+use BarAssistant\Application\User\DTO\RegisterUserRequest;
 
 class MemberController extends Controller
 {
@@ -77,7 +80,7 @@ class MemberController extends Controller
         return new MemberResource($membership);
     }
 
-    #[OAT\Post(path: '/members', tags: ['Members'], operationId: 'saveMember', description: 'Create a new member', summary: 'Create member', parameters: [
+    #[OAT\Post(path: '/members', tags: ['Members'], operationId: 'saveMember', description: 'Add an existing user to the bar, or provision a new account (name + password required) and add them. Only bar admins can do this.', summary: 'Create member', parameters: [
         new BAO\Parameters\BarIdHeaderParameter(),
     ], requestBody: new OAT\RequestBody(
         required: true,
@@ -91,7 +94,7 @@ class MemberController extends Controller
     #[BAO\NotAuthorizedResponse]
     #[BAO\NotFoundResponse]
     #[BAO\ValidationFailedResponse]
-    public function store(MemberService $memberService, UserRequest $request): Response
+    public function store(MemberService $memberService, UserService $userService, UserRequest $request): Response
     {
         $authenticatedUser = $request->user();
         if ($authenticatedUser === null || $authenticatedUser->cannot('create', BarMembership::class)) {
@@ -103,7 +106,19 @@ class MemberController extends Controller
 
         $user = User::where('email', $email)->first();
         if ($user === null) {
-            abort(404);
+            $name = $request->string('name')->toString();
+            $password = $request->string('password')->toString();
+            if ($name === '' || $password === '') {
+                abort(422, 'Name and password are required to create a new user account.');
+            }
+
+            $userResult = $userService->register(new RegisterUserRequest(
+                name: $name,
+                email: $email,
+                passwordHash: Hash::make($password),
+                confirmAccount: true,
+            ));
+            $user = User::findOrFail($userResult->id);
         }
 
         $memberService->addMemberToBar(new CreateMemberRequest(userId: $user->id, barId: bar()->id, roleId: $roleId));

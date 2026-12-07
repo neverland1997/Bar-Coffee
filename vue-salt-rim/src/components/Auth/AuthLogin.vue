@@ -25,7 +25,7 @@ const email = ref<null | string>(null);
 const password = ref<null | string>(null);
 const rememberMe = ref(localStorage.getItem("sr_remember_login") ?? true);
 const baServer = window.srConfig.API_URL;
-const registrationAllowed = window.srConfig.ALLOW_REGISTRATION && window.srConfig.ALLOW_REGISTRATION === "false" ? false : true;
+const registrationAllowed = ref(window.srConfig.ALLOW_REGISTRATION !== "false");
 const server = ref<ServerVersion>();
 const providers = ref<SSOProvider[]>();
 
@@ -54,6 +54,9 @@ async function checkServerStatus() {
     try {
         providers.value = (await BarAssistantClient.getProvidersList())?.data ?? [];
         server.value = (await BarAssistantClient.getServerVersion())?.data;
+        if (typeof server.value?.is_registration_enabled === "boolean") {
+            registrationAllowed.value = server.value.is_registration_enabled;
+        }
         apiServerAvailable.value = true;
     } catch (e: any) {
         apiServerAvailable.value = false;
@@ -130,7 +133,9 @@ checkServerStatus();
                     </div>
                     <div class="login-page__form__actions">
                         <SaltRimSpinner v-if="isLoadingAuth" :size="32" style="margin-right: auto"></SaltRimSpinner>
-                        <RouterLink v-if="registrationAllowed" class="button button--outline" :to="{ name: 'register' }">{{ t("register") }}</RouterLink>
+                        <RouterLink v-if="registrationAllowed" class="button button--outline" :to="{ name: 'register' }">{{
+                            window.srConfig.ALLOW_REGISTRATION === "false" ? t("register-first-admin") : t("register")
+                        }}</RouterLink>
                         <button type="submit" class="button button--dark" style="margin-left: 5px">{{ t("login") }}</button>
                     </div>
                 </template>

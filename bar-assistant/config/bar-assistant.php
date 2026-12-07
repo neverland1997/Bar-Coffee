@@ -18,14 +18,16 @@ return [
     | Allow registration
     |--------------------------------------------------------------------------
     |
-    | This option determines if you allow registration endpoint. You can
-    | still add new user via artisan commands.
+    | Public / anonymous self-registration. Household deployments should keep
+    | this false so only an existing bar admin can provision accounts. When no
+    | users exist yet, RegistrationGate still allows a one-time bootstrap of
+    | the first admin via /auth/register.
     |
     */
 
-    'allow_registration' => env(
-        'ALLOW_REGISTRATION',
-        true
+    'allow_registration' => filter_var(
+        env('ALLOW_REGISTRATION', false),
+        FILTER_VALIDATE_BOOLEAN
     ),
 
     /*
