@@ -15,7 +15,7 @@ services:
       APP_URL: "https://${APP_DOMAIN}:${HTTPS_PORT:-1443}"
       APP_ENV: "production"
       APP_DEBUG: "false"
-      DEFAULT_LOCALE: "zh-CN"
+      DEFAULT_LOCALE: "${DEFAULT_LOCALE:-zh-CN}"
       ALLOW_REGISTRATION: "${ALLOW_REGISTRATION:-true}"
       ENABLE_BILLING: "false"
       # 后端内置 Nginx 直接加载你的阿里云域名 SSL 证书

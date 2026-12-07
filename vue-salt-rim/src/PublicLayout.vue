@@ -2,6 +2,7 @@
 import { RouterView } from "vue-router";
 import { useRoute } from "vue-router";
 import BarShow from "@/components/Public/PublicBarShow.vue";
+import LanguageToggle from "@/components/LanguageToggle.vue";
 
 const route = useRoute();
 const barId = route.params.barId?.toString();
@@ -9,6 +10,9 @@ const barId = route.params.barId?.toString();
 
 <template>
     <div class="public-layout-content">
+        <div class="public-layout-language">
+            <LanguageToggle variant="light" />
+        </div>
         <main>
             <template v-if="barId">
                 <BarShow :barId="barId" />
@@ -24,6 +28,14 @@ const barId = route.params.barId?.toString();
 <style scoped>
 .public-layout-content {
     margin: 1rem 0;
+}
+
+.public-layout-language {
+    max-width: 800px;
+    margin: 0 auto 0.5rem;
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 0.5rem;
 }
 
 .public-layout-content main {

@@ -310,6 +310,10 @@
     "public-link": "Public at",
     "click-here": "Click here",
     "ui-language": "Language",
+    "language-toggle": {
+        "aria": "Switch language to {language}",
+        "title": "Switch to {language}"
+    },
     "print": "Print",
     "register": "Register",
     "login": "Login",

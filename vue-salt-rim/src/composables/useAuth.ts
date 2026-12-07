@@ -1,5 +1,8 @@
+import { getI18nLocaleRef } from "@/i18n";
 import BarAssistantClient from "@/api/BarAssistantClient";
 import AppState from "@/AppState";
+import { setUiLocale } from "@/composables/useLocale";
+import { useTheme } from "@/composables/useTheme";
 
 const useAuth = async (token: string): Promise<string> => {
     const appState = new AppState();
@@ -15,11 +18,12 @@ const useAuth = async (token: string): Promise<string> => {
         appState.setUser(profile);
 
         if (profile.settings?.language) {
-            appState.setLanguage(profile.settings.language);
+            await setUiLocale(profile.settings.language, getI18nLocaleRef(), { syncProfile: false });
         }
 
         if (profile.settings?.theme) {
             appState.setTheme(profile.settings.theme);
+            useTheme(profile.settings.theme);
         }
     } catch (e: any) {
         appState.forgetUser();
