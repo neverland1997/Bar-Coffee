@@ -21,9 +21,12 @@
         "locked_cocktails": "Drinks I can't make"
     },
     "bar-coffee": {
+        "nav": "Coffee",
         "member-role": "Your member role in this bar is {role}",
         "filters": {
+            "aria": "Bar & Coffee quick filters",
             "all": "All",
+            "all-coffee": "All coffee",
             "espresso": "☕ Espresso",
             "cocktail": "🍸 Cocktails",
             "coffee-cocktail": "✨ Coffee cocktails",
@@ -31,7 +34,7 @@
             "need-import": "Import the default recipe pack first (espresso + cocktails)"
         },
         "empty-catalog-title": "Recipe library is empty",
-        "empty-catalog-body": "Espresso and cocktails share one inventory. When creating a bar, import the default dataset. For an empty bar, open bar settings and sync the datapack to load coffee and cocktail recipes.",
+        "empty-catalog-body": "Espresso and cocktails share one inventory. When creating a bar, import the default dataset. For an empty bar, open bar settings and sync the datapack. The Coffee nav item filters Cafe / Coffee tagged recipes from that same library.",
         "sync-datapack-cta": "Open bar settings to sync",
         "open-recipes": "Browse recipes"
     },
@@ -702,9 +705,9 @@
     "recipe-matching": "Recipe matching",
     "suggestions": "Suggestions",
     "cocktail": {
-        "title": "Recipe",
-        "import": "Import recipe",
-        "cocktails": "Recipes",
+        "title": "Cocktail",
+        "import": "Import cocktail",
+        "cocktails": "Cocktails",
         "confirm-delete": "This will permanently delete cocktail with name \"{name}\".",
         "create-success": "Cocktail created successfully",
         "delete-success": "Cocktail \"{name}\" successfully removed",
