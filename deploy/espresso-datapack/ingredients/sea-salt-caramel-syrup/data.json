@@ -1,0 +1,21 @@
+{
+  "_id": "sea-salt-caramel-syrup",
+  "_parent_id": "syrups",
+  "name": "Sea salt caramel syrup",
+  "strength": 0,
+  "description": "Caramel syrup with a light salt finish.",
+  "origin": null,
+  "color": "#b57a3c",
+  "category": "Syrups",
+  "created_at": null,
+  "updated_at": null,
+  "images": [],
+  "ingredient_parts": [],
+  "prices": [],
+  "calculator_id": null,
+  "sugar_g_per_ml": null,
+  "acidity": null,
+  "distillery": null,
+  "units": "ml",
+  "taste_descriptors": []
+}

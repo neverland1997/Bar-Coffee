@@ -69,6 +69,7 @@
             <div class="subnavigation-bar__nav">
                 <RouterLink :to="{ name: 'home' }" exact-active-class="current-nav">{{ t("bars.bar") }}</RouterLink>
                 <RouterLink :to="{ name: 'cocktails' }" :class="{ 'current-nav': route.path.startsWith('/cocktails') }">{{ t("cocktail.cocktails") }}</RouterLink>
+                <RouterLink :to="{ name: 'coffee' }" :class="{ 'current-nav': route.path.startsWith('/coffee') }">{{ t("bar-coffee.nav") }}</RouterLink>
                 <RouterLink :to="{ name: 'ingredients' }" :class="{ 'current-nav': route.path.startsWith('/ingredients') }">{{ t("ingredient.ingredients") }}</RouterLink>
                 <RouterLink :to="{ name: 'shopping-list.index' }" :class="{ 'current-nav': route.path.startsWith('/shopping-list') }">{{ t("your-shopping-list") }}</RouterLink>
                 <RouterLink :to="{ name: 'collections.cocktails' }" :class="{ 'current-nav': route.path.startsWith('/collections') }">{{ t("collections.title") }}</RouterLink>

@@ -1,0 +1,48 @@
+{
+  "_id": "piccolo",
+  "name": "短笛 / Piccolo",
+  "instructions": "一份 ristretto 风格浓缩配少量牛奶，盛于小杯。",
+  "created_at": null,
+  "updated_at": null,
+  "description": "短笛拿铁：浓缩小杯。",
+  "source": "Bar & Coffee household espresso library",
+  "garnish": null,
+  "abv": 0,
+  "tags": [
+    "Cafe"
+  ],
+  "glass": "Lowball",
+  "method": "Build",
+  "utensils": [],
+  "parent_cocktail_id": null,
+  "year": null,
+  "author": "303homebar&coffee",
+  "origin_bar": "303homebar&coffee",
+  "images": [],
+  "ingredients": [
+    {
+      "_id": "espresso",
+      "name": "Espresso",
+      "sort": 1,
+      "amount": 25,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "milk",
+      "name": "Milk",
+      "sort": 2,
+      "amount": 60,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "_id": "spanish-latte",
+  "name": "西班牙拿铁",
+  "instructions": "炼乳与浓缩搅拌，再倒入蒸汽牛奶。",
+  "created_at": null,
+  "updated_at": null,
+  "description": "炼乳甜香西班牙拿铁。",
+  "source": "Bar & Coffee household espresso library",
+  "garnish": null,
+  "abv": 0,
+  "tags": [
+    "Cafe"
+  ],
+  "glass": "Glass mug",
+  "method": "Build",
+  "utensils": [],
+  "parent_cocktail_id": null,
+  "year": null,
+  "author": "303homebar&coffee",
+  "origin_bar": "303homebar&coffee",
+  "images": [],
+  "ingredients": [
+    {
+      "_id": "condensed-milk",
+      "name": "Condensed milk",
+      "sort": 1,
+      "amount": 25,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "espresso",
+      "name": "Espresso",
+      "sort": 2,
+      "amount": 30,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "milk",
+      "name": "Milk",
+      "sort": 3,
+      "amount": 150,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    }
+  ]
+}

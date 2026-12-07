@@ -1,0 +1,21 @@
+{
+  "_id": "condensed-milk",
+  "_parent_id": "dairy",
+  "name": "Condensed milk",
+  "strength": 0,
+  "description": "Sweetened condensed milk for Spanish latte / cafe con leche style drinks.",
+  "origin": null,
+  "color": "#f0d9a8",
+  "category": "Dairy",
+  "created_at": null,
+  "updated_at": null,
+  "images": [],
+  "ingredient_parts": [],
+  "prices": [],
+  "calculator_id": null,
+  "sugar_g_per_ml": null,
+  "acidity": null,
+  "distillery": null,
+  "units": "ml",
+  "taste_descriptors": []
+}

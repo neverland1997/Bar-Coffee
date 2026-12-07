@@ -1,0 +1,60 @@
+{
+  "_id": "salted-caramel-latte",
+  "name": "海盐焦糖拿铁",
+  "instructions": "杯中加入海盐焦糖糖浆，倒入浓缩与蒸汽牛奶。",
+  "created_at": null,
+  "updated_at": null,
+  "description": "海盐焦糖风味拿铁。",
+  "source": "Bar & Coffee household espresso library",
+  "garnish": null,
+  "abv": 0,
+  "tags": [
+    "Cafe"
+  ],
+  "glass": "Glass mug",
+  "method": "Build",
+  "utensils": [],
+  "parent_cocktail_id": null,
+  "year": null,
+  "author": "303homebar&coffee",
+  "origin_bar": "303homebar&coffee",
+  "images": [],
+  "ingredients": [
+    {
+      "_id": "sea-salt-caramel-syrup",
+      "name": "Sea salt caramel syrup",
+      "sort": 1,
+      "amount": 20,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "espresso",
+      "name": "Espresso",
+      "sort": 2,
+      "amount": 30,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "milk",
+      "name": "Milk",
+      "sort": 3,
+      "amount": 160,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    }
+  ]
+}

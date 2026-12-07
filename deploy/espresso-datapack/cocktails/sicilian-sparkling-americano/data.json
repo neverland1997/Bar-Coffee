@@ -1,0 +1,72 @@
+{
+  "_id": "sicilian-sparkling-americano",
+  "name": "西西里气泡美式",
+  "instructions": "柠檬汁与气泡水打底加冰，倒入浓缩，可加简单糖浆调甜。",
+  "created_at": null,
+  "updated_at": null,
+  "description": "西西里风气泡美式。",
+  "source": "Bar & Coffee household espresso library",
+  "garnish": null,
+  "abv": 0,
+  "tags": [
+    "Cafe"
+  ],
+  "glass": "Highball",
+  "method": "Build",
+  "utensils": [],
+  "parent_cocktail_id": null,
+  "year": null,
+  "author": "303homebar&coffee",
+  "origin_bar": "303homebar&coffee",
+  "images": [],
+  "ingredients": [
+    {
+      "_id": "lemon-juice",
+      "name": "Lemon juice",
+      "sort": 1,
+      "amount": 15,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "sparkling-water",
+      "name": "Sparkling water",
+      "sort": 2,
+      "amount": 100,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "espresso",
+      "name": "Espresso",
+      "sort": 3,
+      "amount": 30,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "simple-syrup",
+      "name": "Simple Syrup",
+      "sort": 4,
+      "amount": 10,
+      "units": "ml",
+      "optional": true,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    }
+  ]
+}

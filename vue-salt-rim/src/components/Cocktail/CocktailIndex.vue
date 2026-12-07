@@ -1,6 +1,6 @@
 <template>
     <PageHeader>
-        {{ $t("cocktail.cocktails") }}
+        {{ pageTitle }}
         <template v-if="appState.isAdmin() || appState.isGeneral()" #actions>
             <RouterLink class="button button--outline" :to="{ name: 'cocktails.scrape' }">{{ $t("cocktail.import") }}</RouterLink>
             <RouterLink class="button button--dark" :to="{ name: 'cocktails.form' }">{{ $t("cocktail.add") }}</RouterLink>
@@ -194,40 +194,43 @@
                         </svg>
                     </button>
                 </div>
-                <div class="bar-coffee-quick-bar" role="group" aria-label="Bar &amp; Coffee 快捷筛选">
+                <div class="bar-coffee-quick-bar" role="group" :aria-label="$t('bar-coffee.filters.aria')">
                     <button
                         type="button"
                         class="bar-coffee-pill"
                         :class="{ 'bar-coffee-pill--active': quickDrinkMode === 'all' }"
                         @click="setQuickDrinkMode('all')"
                     >
-                        全部
+                        {{ isCoffeeScope ? $t("bar-coffee.filters.all-coffee") : $t("bar-coffee.filters.all") }}
                     </button>
                     <button
-                        v-if="cafeTagId"
                         type="button"
                         class="bar-coffee-pill"
                         :class="{ 'bar-coffee-pill--active': quickDrinkMode === 'coffee' }"
+                        :disabled="!cafeTagId"
+                        :title="cafeTagId ? undefined : $t('bar-coffee.filters.need-import')"
                         @click="setQuickDrinkMode('coffee')"
                     >
-                        ☕ 意式咖啡
+                        {{ $t("bar-coffee.filters.espresso") }}
                     </button>
                     <button
+                        v-if="!isCoffeeScope"
                         type="button"
                         class="bar-coffee-pill"
                         :class="{ 'bar-coffee-pill--active': quickDrinkMode === 'cocktail' }"
                         @click="setQuickDrinkMode('cocktail')"
                     >
-                        🍸 鸡尾酒
+                        {{ $t("bar-coffee.filters.cocktail") }}
                     </button>
                     <button
-                        v-if="coffeeTagId"
                         type="button"
                         class="bar-coffee-pill"
                         :class="{ 'bar-coffee-pill--active': quickDrinkMode === 'coffee-cocktail' }"
+                        :disabled="!coffeeTagId"
+                        :title="coffeeTagId ? undefined : $t('bar-coffee.filters.need-import')"
                         @click="setQuickDrinkMode('coffee-cocktail')"
                     >
-                        ✨ 咖酒特调
+                        {{ $t("bar-coffee.filters.coffee-cocktail") }}
                     </button>
                     <button
                         type="button"
@@ -235,7 +238,7 @@
                         :class="{ 'bar-coffee-pill--active': Boolean(activeFilters.bar_shelf) }"
                         @click="toggleBarShelfQuick"
                     >
-                        ✅ 现有库存可做
+                        {{ $t("bar-coffee.filters.shelf") }}
                     </button>
                 </div>
                 <div>
@@ -267,9 +270,23 @@
                                 ></path>
                             </svg>
                         </template>
-                        <strong>{{ $t("cocktails-not-found") }}</strong><br>
-                        {{ $t("empty-search-hint") }}<br>
-                        <a href="#" @click.prevent="clearRefinements">{{ $t("clear-filters") }}</a>
+                        <template v-if="isCatalogEmpty">
+                            <strong>{{ $t("bar-coffee.empty-catalog-title") }}</strong><br>
+                            {{ $t("bar-coffee.empty-catalog-body") }}<br>
+                            <RouterLink
+                                v-if="appState.isAdmin()"
+                                class="button button--dark"
+                                style="margin-top: 0.75rem; display: inline-flex"
+                                :to="{ name: 'bars.form', query: { id: appState.bar.id } }"
+                            >
+                                {{ $t("bar-coffee.sync-datapack-cta") }}
+                            </RouterLink>
+                        </template>
+                        <template v-else>
+                            <strong>{{ $t("cocktails-not-found") }}</strong><br>
+                            {{ $t("empty-search-hint") }}<br>
+                            <a href="#" @click.prevent="clearRefinements">{{ $t("clear-filters") }}</a>
+                        </template>
                     </EmptyState>
                 </div>
                 <Pagination :meta="meta" @page-changed="handlePageChange"></Pagination>
@@ -299,6 +316,14 @@ import EmptyState from "./../EmptyState.vue";
 import { useTitle } from "@/composables/title";
 import type { operations } from "@/api/api";
 import qs from "qs";
+
+const props = withDefaults(
+    defineProps<{
+        /** `coffee` = dedicated Coffee nav page (Cafe + Coffee tags from shared inventory). */
+        scope?: "all" | "coffee";
+    }>(),
+    { scope: "all" },
+);
 
 type ServerQueryFilters = NonNullable<operations["listCocktails"]["parameters"]["query"]>;
 
@@ -364,6 +389,8 @@ const route = useRoute();
 const router = useRouter();
 const { t } = useI18n();
 const appState = new AppState();
+const isCoffeeScope = computed(() => props.scope === "coffee");
+const pageTitle = computed(() => (isCoffeeScope.value ? t("bar-coffee.nav") : t("cocktail.cocktails")));
 
 const showCreateNewCollectionDialog = ref(false);
 const isLoading = ref(false);
@@ -721,7 +748,8 @@ function handlePageChange(toPage: number) {
 function queryToState() {
     const state = qs.parse(window.location.search.replace(/^\?/, "")) as ServerQueryFilters;
 
-    activeFilters.value.tag_id = state.filter && state.filter.tag_id ? String(state.filter.tag_id).split(",") : [];
+    activeFilters.value.tag_id =
+        state.filter && state.filter.tag_id ? String(state.filter.tag_id).split(/[,|]/).filter(Boolean) : [];
     activeFilters.value.cocktail_method_id = state.filter && state.filter.cocktail_method_id ? String(state.filter.cocktail_method_id).split(",") : [];
     activeFilters.value.glass_id = state.filter && state.filter.glass_id ? String(state.filter.glass_id).split(",") : [];
     activeFilters.value.main_ingredient_id = state.filter && state.filter.main_ingredient_id ? String(state.filter.main_ingredient_id).split(",") : [];
@@ -784,7 +812,7 @@ function stateToQuery() {
         missing_ingredients: activeFilters.value.missing_ingredients ? activeFilters.value.missing_ingredients : null,
         missing_bar_ingredients: activeFilters.value.missing_bar_ingredients ? activeFilters.value.missing_bar_ingredients : null,
         ignore_ingredients: activeFilters.value.ignore_ingredients.length > 0 ? activeFilters.value.ignore_ingredients.join(",") : null,
-        tag_id: activeFilters.value.tag_id.length > 0 ? activeFilters.value.tag_id.join(",") : null,
+        tag_id: resolveCoffeeScopedTagFilter(activeFilters.value.tag_id),
         glass_id: activeFilters.value.glass_id.length > 0 ? activeFilters.value.glass_id.join(",") : null,
         cocktail_method_id: activeFilters.value.cocktail_method_id.length > 0 ? activeFilters.value.cocktail_method_id.join(",") : null,
         main_ingredient_id: activeFilters.value.main_ingredient_id.length > 0 ? activeFilters.value.main_ingredient_id.join(",") : null,
@@ -829,32 +857,61 @@ const coffeeTagId = computed(() => {
     return tag ? String(tag.id) : null;
 });
 
+/** Cafe + Coffee tag ids for the dedicated Coffee page / shared catalog. */
+const coffeeCatalogTagIds = computed(() => {
+    return [cafeTagId.value, coffeeTagId.value].filter(Boolean) as string[];
+});
+
+/** Empty bar / no imported recipes — shared coffee+cocktail catalog not provisioned yet. */
+const isCatalogEmpty = computed(() => {
+    return cocktails.value.length === 0 && !cafeTagId.value && !coffeeTagId.value && !searchQuery.value;
+});
+
+function resolveCoffeeScopedTagFilter(selected: string[]): string | null {
+    const selectedIds = selected.map(String).filter(Boolean);
+    if (!isCoffeeScope.value) {
+        return selectedIds.length > 0 ? selectedIds.join(",") : null;
+    }
+
+    const catalogIds = coffeeCatalogTagIds.value;
+    if (catalogIds.length === 0) {
+        return null;
+    }
+
+    const selectedCoffee = selectedIds.filter((id) => catalogIds.includes(id));
+    // Espresso-only or coffee-cocktail-only keeps a single tag; otherwise OR all coffee tags.
+    const tagIds = selectedCoffee.length > 0 ? selectedCoffee : catalogIds;
+    return tagIds.join(",");
+}
+
 const quickDrinkMode = computed<"all" | "coffee" | "cocktail" | "coffee-cocktail">(() => {
     const tags = activeFilters.value.tag_id.map(String);
     const hasMinAbv = activeFilters.value.abv && Number(activeFilters.value.abv.min) > 0;
-    if (cafeTagId.value && tags.includes(cafeTagId.value)) {
+    if (cafeTagId.value && tags.length === 1 && tags[0] === cafeTagId.value) {
         return "coffee";
     }
-    if (coffeeTagId.value && tags.includes(coffeeTagId.value) && hasMinAbv) {
+    if (coffeeTagId.value && tags.includes(coffeeTagId.value) && (hasMinAbv || isCoffeeScope.value) && !tags.includes(String(cafeTagId.value))) {
         return "coffee-cocktail";
     }
-    if (hasMinAbv && tags.length === 0) {
+    if (!isCoffeeScope.value && hasMinAbv && tags.length === 0) {
         return "cocktail";
     }
     return "all";
 });
 
 function setQuickDrinkMode(mode: "all" | "coffee" | "cocktail" | "coffee-cocktail") {
-    const managedTagIds = [cafeTagId.value, coffeeTagId.value].filter(Boolean) as string[];
-    const remainingTags = activeFilters.value.tag_id.map(String).filter((id) => !managedTagIds.includes(id));
+    const managedTagIds = coffeeCatalogTagIds.value;
+    const remainingTags = isCoffeeScope.value
+        ? []
+        : activeFilters.value.tag_id.map(String).filter((id) => !managedTagIds.includes(id));
 
     if (mode === "all") {
-        activeFilters.value.tag_id = remainingTags;
+        activeFilters.value.tag_id = isCoffeeScope.value ? managedTagIds : remainingTags;
         activeFilters.value.abv = null;
     } else if (mode === "coffee" && cafeTagId.value) {
         activeFilters.value.tag_id = [...remainingTags, cafeTagId.value];
         activeFilters.value.abv = { min: null, max: 2 };
-    } else if (mode === "cocktail") {
+    } else if (mode === "cocktail" && !isCoffeeScope.value) {
         activeFilters.value.tag_id = remainingTags;
         activeFilters.value.abv = { min: 2, max: null };
     } else if (mode === "coffee-cocktail" && coffeeTagId.value) {
@@ -909,7 +966,7 @@ function clearRefinements() {
         locked_bar_cocktails: false,
         favorites: false,
         is_public: false,
-        tag_id: [],
+        tag_id: isCoffeeScope.value ? coffeeCatalogTagIds.value : [],
         glass_id: [],
         cocktail_method_id: [],
         main_ingredient_id: [],
@@ -966,7 +1023,7 @@ function goToRandomCocktail() {
 }
 
 onMounted(() => {
-    useTitle(t("cocktail.cocktails"));
+    useTitle(pageTitle.value);
     initializeGlobalRefinements();
     fetchRefinements();
 });
@@ -974,13 +1031,25 @@ onMounted(() => {
 watch(
     () => route.query,
     () => {
-        if (route.name == "cocktails") {
+        if (route.name === "cocktails" || route.name === "coffee") {
             queryToState();
             refreshCocktails();
         }
     },
     { immediate: true },
 );
+
+watch(coffeeCatalogTagIds, (ids) => {
+    if (!isCoffeeScope.value || ids.length === 0) {
+        return;
+    }
+    const current = activeFilters.value.tag_id.map(String);
+    const hasCoffeeTag = current.some((id) => ids.includes(id));
+    if (!hasCoffeeTag) {
+        activeFilters.value.tag_id = ids;
+        updateRouterPath();
+    }
+});
 </script>
 <style scoped>
 .cocktail-grid-skeleton {
@@ -1063,9 +1132,14 @@ watch(
     transition: all 0.15s ease;
 }
 
-.bar-coffee-pill:hover {
+.bar-coffee-pill:hover:not(:disabled) {
     border-color: #b45309;
     color: #92400e;
+}
+
+.bar-coffee-pill:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .bar-coffee-pill--active {

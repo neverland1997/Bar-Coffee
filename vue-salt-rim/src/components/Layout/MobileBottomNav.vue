@@ -13,6 +13,14 @@
             <span class="bottom-nav__label">{{ t("cocktail.cocktails") }}</span>
         </RouterLink>
         <RouterLink
+            :to="{ name: 'coffee' }"
+            class="bottom-nav__item"
+            :class="{ 'bottom-nav__item--active': route.path.startsWith('/coffee') }"
+        >
+            <IconCoffee aria-hidden="true" />
+            <span class="bottom-nav__label">{{ t("bar-coffee.nav") }}</span>
+        </RouterLink>
+        <RouterLink
             :to="{ name: 'ingredients' }"
             class="bottom-nav__item"
             :class="{ 'bottom-nav__item--active': route.path.startsWith('/ingredients') }"
@@ -57,6 +65,7 @@ import { useRoute } from "vue-router";
 import AppState from "@/AppState";
 import Drawer from "@/components/Drawer.vue";
 import IconCocktail from "@/components/Icons/IconCocktail.vue";
+import IconCoffee from "@/components/Icons/IconCoffee.vue";
 import IconMore from "@/components/Icons/IconMore.vue";
 import IconShoppingCart from "@/components/Icons/IconShoppingCart.vue";
 import IconBarShelf from "@/components/Icons/IconBarShelf.vue";

@@ -111,6 +111,12 @@ const router = createRouter({
                     meta: { requiresBar: true },
                 },
                 {
+                    path: "/coffee",
+                    name: "coffee",
+                    component: () => import("../views/CoffeeView.vue"),
+                    meta: { requiresBar: true },
+                },
+                {
                     path: "/cocktails/form",
                     name: "cocktails.form",
                     component: () => import("../views/CocktailsFormView.vue"),

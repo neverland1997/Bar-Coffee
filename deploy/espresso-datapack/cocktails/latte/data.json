@@ -1,0 +1,48 @@
+{
+  "_id": "latte",
+  "name": "拿铁 / Latte",
+  "instructions": "萃取浓缩后倒入杯中，打发蒸汽牛奶至微湿泡沫，倒入浓缩并做简单拉花。",
+  "created_at": null,
+  "updated_at": null,
+  "description": "牛奶主导的经典拿铁。",
+  "source": "Bar & Coffee household espresso library",
+  "garnish": null,
+  "abv": 0,
+  "tags": [
+    "Cafe"
+  ],
+  "glass": "Glass mug",
+  "method": "Build",
+  "utensils": [],
+  "parent_cocktail_id": null,
+  "year": null,
+  "author": "303homebar&coffee",
+  "origin_bar": "303homebar&coffee",
+  "images": [],
+  "ingredients": [
+    {
+      "_id": "espresso",
+      "name": "Espresso",
+      "sort": 1,
+      "amount": 30,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "milk",
+      "name": "Milk",
+      "sort": 2,
+      "amount": 180,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": "蒸汽牛奶",
+      "substitutes": []
+    }
+  ]
+}

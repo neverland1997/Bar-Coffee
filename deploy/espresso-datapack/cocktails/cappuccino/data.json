@@ -1,0 +1,60 @@
+{
+  "_id": "cappuccino",
+  "name": "卡布奇诺 / Cappuccino",
+  "instructions": "浓缩打底，加入等量蒸汽牛奶与丰厚奶泡。",
+  "created_at": null,
+  "updated_at": null,
+  "description": "经典三分法卡布。",
+  "source": "Bar & Coffee household espresso library",
+  "garnish": null,
+  "abv": 0,
+  "tags": [
+    "Cafe"
+  ],
+  "glass": "Glass mug",
+  "method": "Build",
+  "utensils": [],
+  "parent_cocktail_id": null,
+  "year": null,
+  "author": "303homebar&coffee",
+  "origin_bar": "303homebar&coffee",
+  "images": [],
+  "ingredients": [
+    {
+      "_id": "espresso",
+      "name": "Espresso",
+      "sort": 1,
+      "amount": 30,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "milk",
+      "name": "Milk",
+      "sort": 2,
+      "amount": 80,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": "蒸汽奶",
+      "substitutes": []
+    },
+    {
+      "_id": "milk",
+      "name": "Milk",
+      "sort": 3,
+      "amount": 80,
+      "units": "ml",
+      "optional": true,
+      "is_specified": false,
+      "amount_max": null,
+      "note": "奶泡",
+      "substitutes": []
+    }
+  ]
+}

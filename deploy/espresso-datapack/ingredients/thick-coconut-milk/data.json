@@ -1,0 +1,21 @@
+{
+  "_id": "thick-coconut-milk",
+  "_parent_id": "beverages",
+  "name": "Thick coconut milk",
+  "strength": 0,
+  "description": "厚椰乳 — rich coconut cream used in Chinese-style coconut lattes.",
+  "origin": null,
+  "color": "#fff8ef",
+  "category": "Beverages",
+  "created_at": null,
+  "updated_at": null,
+  "images": [],
+  "ingredient_parts": [],
+  "prices": [],
+  "calculator_id": null,
+  "sugar_g_per_ml": null,
+  "acidity": null,
+  "distillery": null,
+  "units": "ml",
+  "taste_descriptors": []
+}

@@ -1,0 +1,21 @@
+{
+  "_id": "oat-milk",
+  "_parent_id": "beverages",
+  "name": "Oat milk",
+  "strength": 0,
+  "description": "Plant-based oat milk commonly used for latte art and dairy-free espresso drinks.",
+  "origin": null,
+  "color": "#f3e6c8",
+  "category": "Beverages",
+  "created_at": null,
+  "updated_at": null,
+  "images": [],
+  "ingredient_parts": [],
+  "prices": [],
+  "calculator_id": null,
+  "sugar_g_per_ml": null,
+  "acidity": null,
+  "distillery": null,
+  "units": "ml",
+  "taste_descriptors": []
+}

@@ -1,0 +1,60 @@
+{
+  "_id": "matcha-dirty",
+  "name": "抹茶鸳鸯 Dirty",
+  "instructions": "调制抹茶奶底（抹茶粉与少量热水/牛奶调匀），加冰牛奶，顶部浇热浓缩。",
+  "created_at": null,
+  "updated_at": null,
+  "description": "抹茶与浓缩的鸳鸯 Dirty。",
+  "source": "Bar & Coffee household espresso library",
+  "garnish": null,
+  "abv": 0,
+  "tags": [
+    "Cafe"
+  ],
+  "glass": "Highball",
+  "method": "Build",
+  "utensils": [],
+  "parent_cocktail_id": null,
+  "year": null,
+  "author": "303homebar&coffee",
+  "origin_bar": "303homebar&coffee",
+  "images": [],
+  "ingredients": [
+    {
+      "_id": "matcha",
+      "name": "Matcha",
+      "sort": 1,
+      "amount": 3,
+      "units": "g",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "milk",
+      "name": "Milk",
+      "sort": 2,
+      "amount": 180,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "espresso",
+      "name": "Espresso",
+      "sort": 3,
+      "amount": 30,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    }
+  ]
+}
