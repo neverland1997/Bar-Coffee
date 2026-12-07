@@ -108,6 +108,7 @@ import { useTitle } from "@/composables/title";
 import { useSaltRimToast } from "@/composables/toast";
 import { useConfirm } from "@/composables/confirm";
 import { useTheme } from "@/composables/useTheme";
+import { setUiLocale, UI_LOCALES } from "@/composables/useLocale";
 import type { components } from "@/api/api";
 
 type Profile = components["schemas"]["Profile"];
@@ -129,9 +130,10 @@ const currentPassword = ref<string | null>(null);
 const currentLocale = ref<string | null | undefined>(locale.value);
 
 const sortedLocales = computed(() => {
-    return [...availableLocales].sort((a, b) => {
-        return a.localeCompare(b);
-    });
+    const preferred = UI_LOCALES.filter((code) => availableLocales.includes(code));
+    const preferredSet = new Set<string>(preferred);
+    const rest = availableLocales.filter((code) => !preferredSet.has(code)).sort((a, b) => a.localeCompare(b));
+    return [...preferred, ...rest];
 });
 
 useTitle(t("profile"));
@@ -181,25 +183,28 @@ function submit() {
 
     const appState = new AppState();
 
-    if (currentLocale.value) {
-        appState.setLanguage(currentLocale.value);
-        locale.value = currentLocale.value;
-        postData.settings!.language = currentLocale.value;
-    }
+    const saveProfile = async () => {
+        try {
+            if (currentLocale.value) {
+                postData.settings!.language = currentLocale.value;
+                await setUiLocale(currentLocale.value, locale, { syncProfile: false });
+            }
 
-    BarAssistantClient.updateProfile(postData)
-        .then(() => {
+            await BarAssistantClient.updateProfile(postData);
+
             if (postData.settings?.theme) {
                 appState.setTheme(postData.settings.theme);
                 useTheme(postData.settings.theme);
             }
             toast.default(t("profile-updated"));
-            isLoading.value = false;
-        })
-        .catch((e) => {
-            isLoading.value = false;
+        } catch (e: any) {
             toast.error(e.message);
-        });
+        } finally {
+            isLoading.value = false;
+        }
+    };
+
+    void saveProfile();
 }
 
 function submitPaswordChange() {

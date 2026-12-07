@@ -24,6 +24,7 @@
                             </template>
                         </SaltRimDialog>
                     </template>
+                    <LanguageToggle />
                     <SaltRimDropdown>
                         <template #default="{ toggleDropdown }">
                             <button type="button" class="header-bar__navigation__link" :aria-label="t('profile')" @click="toggleDropdown">
@@ -90,6 +91,7 @@ import { useTheme } from "@/composables/useTheme";
 import { useBasicSearch } from "@/composables/useBasicSearch";
 import SaltRimDialog from "@/components/Dialog/SaltRimDialog.vue";
 import SiteLogo from "@/components/Layout/SiteLogo.vue";
+import LanguageToggle from "@/components/LanguageToggle.vue";
 import SaltRimDropdown from "@/components/SaltRimDropdown.vue";
 import SiteAutocomplete from "@/components/SiteAutocomplete.vue";
 import SiteAutocompleteBasic from "@/components/SiteAutocompleteBasic.vue";

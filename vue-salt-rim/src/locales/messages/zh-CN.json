@@ -18,7 +18,7 @@
         "cocktails": "我可以制作的鸡尾酒",
         "bar-stats": "酒吧统计",
         "recommended-cocktails": "推荐的鸡尾酒",
-        "locked_cocktails": "Cocktails I can't make"
+        "locked_cocktails": "我还不能制作的鸡尾酒"
     },
     "server-error": "预期外的服务器错误",
     "ingredient": {
@@ -267,6 +267,10 @@
     "public-link": "公开链接",
     "click-here": "点击此处",
     "ui-language": "界面语言",
+    "language-toggle": {
+        "aria": "切换语言为{language}",
+        "title": "切换为{language}"
+    },
     "print": "打印",
     "register": "注册",
     "login": "登录",
@@ -702,7 +706,7 @@
     "target-volume-dilution-help": "加水稀释 {total}",
     "bar_shelf": {
         "cocktails": "酒吧货架鸡尾酒",
-        "locked_cocktails": "Locked bar cocktails"
+        "locked_cocktails": "酒吧暂不可做的鸡尾酒"
     },
     "bar-shelf-ingredients": "酒吧货架配料",
     "target-pour-cost": "目标倒酒成本",

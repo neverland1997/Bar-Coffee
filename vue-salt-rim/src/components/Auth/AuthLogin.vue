@@ -9,6 +9,7 @@ import { useRouter } from "vue-router";
 import { useAuth } from "@/composables/useAuth";
 import { useSaltRimToast } from "@/composables/toast";
 import SaltRimSpinner from "../SaltRimSpinner.vue";
+import LanguageToggle from "@/components/LanguageToggle.vue";
 import { useI18n } from "vue-i18n";
 
 type ServerVersion = components["schemas"]["ServerVersion"];
@@ -98,6 +99,9 @@ checkServerStatus();
 
 <template>
     <div class="login-page">
+        <div class="login-page__language">
+            <LanguageToggle variant="light" />
+        </div>
         <SiteLogo></SiteLogo>
         <form @submit.prevent="login" class="login-page__form">
             <div style="text-align: center" v-if="isLoading">
@@ -149,6 +153,12 @@ checkServerStatus();
 </template>
 
 <style scoped>
+.login-page__language {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+}
+
 .login-page__demo-notice {
     text-wrap: balance;
 }
