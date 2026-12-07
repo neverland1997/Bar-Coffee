@@ -156,9 +156,23 @@ refreshShelf();
 <template>
     <PageHeader>
         {{ $t("welcome-user", { name: appState.user.name }) }} 👋
-        <small>Your member role in this bar is {{ userBarRole }}</small>
+        <small>{{ $t("bar-coffee.member-role", { role: userBarRole }) }}</small>
     </PageHeader>
     <StatusCheck></StatusCheck>
+    <div v-if="stats && stats.total_cocktails === 0" class="block-container block-container--padded bar-coffee-empty-banner">
+        <strong>{{ $t("bar-coffee.empty-catalog-title") }}</strong>
+        <p>{{ $t("bar-coffee.empty-catalog-body") }}</p>
+        <div class="bar-coffee-empty-banner__actions">
+            <RouterLink class="button button--dark" :to="{ name: 'cocktails' }">{{ $t("bar-coffee.open-recipes") }}</RouterLink>
+            <RouterLink
+                v-if="appState.isAdmin()"
+                class="button button--outline"
+                :to="{ name: 'bars.form', query: { id: appState.bar.id } }"
+            >
+                {{ $t("bar-coffee.sync-datapack-cta") }}
+            </RouterLink>
+        </div>
+    </div>
     <div class="shelf-container">
         <div class="shelf-grid">
             <div class="shelf-grid__col">
@@ -453,5 +467,22 @@ refreshShelf();
 .salt-rim-list {
     display: flex;
     flex-direction: column;
+}
+
+.bar-coffee-empty-banner {
+    margin: 0 var(--gap-size-3, 1rem) var(--gap-size-3, 1rem);
+    max-width: 42rem;
+}
+
+.bar-coffee-empty-banner p {
+    margin: 0.5rem 0 0;
+    color: var(--clr-gray-600);
+}
+
+.bar-coffee-empty-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
 }
 </style>

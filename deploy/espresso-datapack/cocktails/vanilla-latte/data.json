@@ -1,0 +1,60 @@
+{
+  "_id": "vanilla-latte",
+  "name": "香草拿铁",
+  "instructions": "香草糖浆 + 浓缩 + 蒸汽牛奶。",
+  "created_at": null,
+  "updated_at": null,
+  "description": "香草拿铁。",
+  "source": "Bar & Coffee household espresso library",
+  "garnish": null,
+  "abv": 0,
+  "tags": [
+    "Cafe"
+  ],
+  "glass": "Glass mug",
+  "method": "Build",
+  "utensils": [],
+  "parent_cocktail_id": null,
+  "year": null,
+  "author": "303homebar&coffee",
+  "origin_bar": "303homebar&coffee",
+  "images": [],
+  "ingredients": [
+    {
+      "_id": "vanilla-syrup",
+      "name": "Vanilla syrup",
+      "sort": 1,
+      "amount": 15,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "espresso",
+      "name": "Espresso",
+      "sort": 2,
+      "amount": 30,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "milk",
+      "name": "Milk",
+      "sort": 3,
+      "amount": 170,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    }
+  ]
+}

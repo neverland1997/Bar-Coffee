@@ -1,0 +1,21 @@
+{
+  "_id": "matcha",
+  "_parent_id": "beverages",
+  "name": "Matcha",
+  "strength": 0,
+  "description": "Finely ground green tea powder for matcha dirty / latte drinks.",
+  "origin": null,
+  "color": "#7a9b3e",
+  "category": "Beverages > Coffee",
+  "created_at": null,
+  "updated_at": null,
+  "images": [],
+  "ingredient_parts": [],
+  "prices": [],
+  "calculator_id": null,
+  "sugar_g_per_ml": null,
+  "acidity": null,
+  "distillery": null,
+  "units": "g",
+  "taste_descriptors": []
+}

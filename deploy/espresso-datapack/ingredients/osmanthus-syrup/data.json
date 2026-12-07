@@ -1,0 +1,21 @@
+{
+  "_id": "osmanthus-syrup",
+  "_parent_id": "syrups",
+  "name": "Osmanthus syrup",
+  "strength": 0,
+  "description": "桂花糖浆 — floral syrup for osmanthus latte.",
+  "origin": null,
+  "color": "#e8c86a",
+  "category": "Syrups",
+  "created_at": null,
+  "updated_at": null,
+  "images": [],
+  "ingredient_parts": [],
+  "prices": [],
+  "calculator_id": null,
+  "sugar_g_per_ml": null,
+  "acidity": null,
+  "distillery": null,
+  "units": "ml",
+  "taste_descriptors": []
+}

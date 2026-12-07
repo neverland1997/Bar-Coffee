@@ -50,8 +50,14 @@ COPY ./bar-assistant/resources/docker/dist/php.ini /usr/local/etc/php/conf.d/zzz
 COPY --chown=www-data:www-data ./bar-assistant/composer.json ./bar-assistant/composer.lock ./
 RUN composer install --optimize-autoloader --no-dev --no-scripts
 
-# Copy customized backend source + customized espresso & cocktail data pack
+# Copy customized backend source
 COPY --chown=www-data:www-data ./bar-assistant/ ./
+
+# Upstream cocktail/ingredient datapack (required for bar create/import + sync)
+ADD --chown=www-data:www-data "https://github.com/bar-assistant/data.git" ./resources/data
+
+# Overlay household espresso library (tag: Cafe) + specialty coffee ingredients
+COPY --chown=www-data:www-data ./deploy/espresso-datapack/ ./resources/data/data/
 
 RUN composer dump-autoload --optimize \
     && sed -i "s/{{VERSION}}/$BAR_ASSISTANT_VERSION/g" ./docs/openapi-generated.yaml \

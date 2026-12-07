@@ -1,0 +1,48 @@
+{
+  "_id": "americano",
+  "name": "美式 / Americano",
+  "instructions": "萃取一份意式浓缩，倒入热水中稀释。按口味可调整热水比例。",
+  "created_at": null,
+  "updated_at": null,
+  "description": "经典意式美式咖啡：浓缩 + 热水。",
+  "source": "Bar & Coffee household espresso library",
+  "garnish": null,
+  "abv": 0,
+  "tags": [
+    "Cafe"
+  ],
+  "glass": "Glass mug",
+  "method": "Build",
+  "utensils": [],
+  "parent_cocktail_id": null,
+  "year": null,
+  "author": "303homebar&coffee",
+  "origin_bar": "303homebar&coffee",
+  "images": [],
+  "ingredients": [
+    {
+      "_id": "espresso",
+      "name": "Espresso",
+      "sort": 1,
+      "amount": 30,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": null,
+      "substitutes": []
+    },
+    {
+      "_id": "water",
+      "name": "Water",
+      "sort": 2,
+      "amount": 120,
+      "units": "ml",
+      "optional": false,
+      "is_specified": false,
+      "amount_max": null,
+      "note": "热水",
+      "substitutes": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "_id": "hazelnut-syrup",
+  "_parent_id": "syrups",
+  "name": "Hazelnut syrup",
+  "strength": 0,
+  "description": "Nutty flavored syrup for hazelnut latte.",
+  "origin": null,
+  "color": "#c4a07a",
+  "category": "Syrups",
+  "created_at": null,
+  "updated_at": null,
+  "images": [],
+  "ingredient_parts": [],
+  "prices": [],
+  "calculator_id": null,
+  "sugar_g_per_ml": null,
+  "acidity": null,
+  "distillery": null,
+  "units": "ml",
+  "taste_descriptors": []
+}

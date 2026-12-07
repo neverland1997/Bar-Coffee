@@ -15,10 +15,25 @@
     },
     "shelf": {
         "title": "Shelf",
-        "cocktails": "Cocktails I can make",
+        "cocktails": "Drinks I can make",
         "bar-stats": "Bar statistics",
-        "recommended-cocktails": "Recommended cocktails",
-        "locked_cocktails": "Cocktails I can't make"
+        "recommended-cocktails": "Recommended recipes",
+        "locked_cocktails": "Drinks I can't make"
+    },
+    "bar-coffee": {
+        "member-role": "Your member role in this bar is {role}",
+        "filters": {
+            "all": "All",
+            "espresso": "☕ Espresso",
+            "cocktail": "🍸 Cocktails",
+            "coffee-cocktail": "✨ Coffee cocktails",
+            "shelf": "✅ Makeable from shelf",
+            "need-import": "Import the default recipe pack first (espresso + cocktails)"
+        },
+        "empty-catalog-title": "Recipe library is empty",
+        "empty-catalog-body": "Espresso and cocktails share one inventory. When creating a bar, import the default dataset. For an empty bar, open bar settings and sync the datapack to load coffee and cocktail recipes.",
+        "sync-datapack-cta": "Open bar settings to sync",
+        "open-recipes": "Browse recipes"
     },
     "server-error": "Unexpected server error",
     "ingredient": {
@@ -160,7 +175,7 @@
     "total": {
         "approx": "Approx. total",
         "title": "Total",
-        "cocktails": "Total cocktails",
+        "cocktails": "Total recipes",
         "ingredients": "Total ingredients"
     },
     "latest": {
@@ -467,8 +482,8 @@
         "confirm-leave": "You will lose all your data in bar (\"{name}\") if you leave it.",
         "enable-invites": "Enable joining via invite code",
         "enable-invites-description": "This will allow other users to join your bar using an invite code",
-        "import-base-cocktails": "Open bar with base cocktails",
-        "import-base-ingredients": "Open bar with base ingredients",
+        "import-base-cocktails": "Import default recipes (espresso + cocktails)",
+        "import-base-ingredients": "Import default ingredients only",
         "join-error": "Unable to join bar",
         "select-bar": "Select bar",
         "delete-success": "Bar successfully removed",
@@ -493,9 +508,10 @@
         "optimization-description": "This action helps synchronize your search data with the actual data. It also recalculates all cocktail ABVs and ingredient materialized paths. You can run this action manually, but it is limited to once every 10 minutes. Regular execution is not necessary, you should only run this if you notice problems with incorrect data.",
         "optimize": "Optimize bar",
         "confirm-optimization": "This will run bar optimizations",
-        "sync-data": "Synchronize data",
-        "confirm-datapack-sync": "This action adds missing cocktails and ingredients from the default datapack and fills missing null fields on existing resources. Existing values and relationships are preserved. Please make sure that you have a backup or export of your data.",
+        "sync-data": "Sync datapack (coffee + cocktails)",
+        "confirm-datapack-sync": "Adds missing espresso and cocktail recipes plus ingredients from the default datapack. Existing recipes are not overwritten. Please keep a backup or export.",
         "bars.datapack-sync-started": "Started default datapack sync in bar \"{name}\"",
+        "datapack-sync-started": "Started default datapack sync in bar \"{name}\"",
         "is-public": "Make bar public",
         "is-public-description": "Allows public access to all your cocktail recipes via your bar URL"
     },
@@ -686,9 +702,9 @@
     "recipe-matching": "Recipe matching",
     "suggestions": "Suggestions",
     "cocktail": {
-        "title": "Cocktail",
-        "import": "Import cocktail",
-        "cocktails": "Cocktails",
+        "title": "Recipe",
+        "import": "Import recipe",
+        "cocktails": "Recipes",
         "confirm-delete": "This will permanently delete cocktail with name \"{name}\".",
         "create-success": "Cocktail created successfully",
         "delete-success": "Cocktail \"{name}\" successfully removed",

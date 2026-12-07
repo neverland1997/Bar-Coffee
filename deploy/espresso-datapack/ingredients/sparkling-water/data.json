@@ -1,0 +1,21 @@
+{
+  "_id": "sparkling-water",
+  "_parent_id": "beverages",
+  "name": "Sparkling water",
+  "strength": 0,
+  "description": "Carbonated water for sparkling americano / soda espresso drinks.",
+  "origin": null,
+  "color": "#d7eef7",
+  "category": "Beverages",
+  "created_at": null,
+  "updated_at": null,
+  "images": [],
+  "ingredient_parts": [],
+  "prices": [],
+  "calculator_id": null,
+  "sugar_g_per_ml": null,
+  "acidity": null,
+  "distillery": null,
+  "units": "ml",
+  "taste_descriptors": []
+}

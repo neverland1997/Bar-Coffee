@@ -201,16 +201,17 @@
                         :class="{ 'bar-coffee-pill--active': quickDrinkMode === 'all' }"
                         @click="setQuickDrinkMode('all')"
                     >
-                        全部
+                        {{ $t("bar-coffee.filters.all") }}
                     </button>
                     <button
-                        v-if="cafeTagId"
                         type="button"
                         class="bar-coffee-pill"
                         :class="{ 'bar-coffee-pill--active': quickDrinkMode === 'coffee' }"
+                        :disabled="!cafeTagId"
+                        :title="cafeTagId ? undefined : $t('bar-coffee.filters.need-import')"
                         @click="setQuickDrinkMode('coffee')"
                     >
-                        ☕ 意式咖啡
+                        {{ $t("bar-coffee.filters.espresso") }}
                     </button>
                     <button
                         type="button"
@@ -218,16 +219,17 @@
                         :class="{ 'bar-coffee-pill--active': quickDrinkMode === 'cocktail' }"
                         @click="setQuickDrinkMode('cocktail')"
                     >
-                        🍸 鸡尾酒
+                        {{ $t("bar-coffee.filters.cocktail") }}
                     </button>
                     <button
-                        v-if="coffeeTagId"
                         type="button"
                         class="bar-coffee-pill"
                         :class="{ 'bar-coffee-pill--active': quickDrinkMode === 'coffee-cocktail' }"
+                        :disabled="!coffeeTagId"
+                        :title="coffeeTagId ? undefined : $t('bar-coffee.filters.need-import')"
                         @click="setQuickDrinkMode('coffee-cocktail')"
                     >
-                        ✨ 咖酒特调
+                        {{ $t("bar-coffee.filters.coffee-cocktail") }}
                     </button>
                     <button
                         type="button"
@@ -235,7 +237,7 @@
                         :class="{ 'bar-coffee-pill--active': Boolean(activeFilters.bar_shelf) }"
                         @click="toggleBarShelfQuick"
                     >
-                        ✅ 现有库存可做
+                        {{ $t("bar-coffee.filters.shelf") }}
                     </button>
                 </div>
                 <div>
@@ -267,9 +269,23 @@
                                 ></path>
                             </svg>
                         </template>
-                        <strong>{{ $t("cocktails-not-found") }}</strong><br>
-                        {{ $t("empty-search-hint") }}<br>
-                        <a href="#" @click.prevent="clearRefinements">{{ $t("clear-filters") }}</a>
+                        <template v-if="isCatalogEmpty">
+                            <strong>{{ $t("bar-coffee.empty-catalog-title") }}</strong><br>
+                            {{ $t("bar-coffee.empty-catalog-body") }}<br>
+                            <RouterLink
+                                v-if="appState.isAdmin()"
+                                class="button button--dark"
+                                style="margin-top: 0.75rem; display: inline-flex"
+                                :to="{ name: 'bars.form', query: { id: appState.bar.id } }"
+                            >
+                                {{ $t("bar-coffee.sync-datapack-cta") }}
+                            </RouterLink>
+                        </template>
+                        <template v-else>
+                            <strong>{{ $t("cocktails-not-found") }}</strong><br>
+                            {{ $t("empty-search-hint") }}<br>
+                            <a href="#" @click.prevent="clearRefinements">{{ $t("clear-filters") }}</a>
+                        </template>
                     </EmptyState>
                 </div>
                 <Pagination :meta="meta" @page-changed="handlePageChange"></Pagination>
@@ -829,6 +845,11 @@ const coffeeTagId = computed(() => {
     return tag ? String(tag.id) : null;
 });
 
+/** Empty bar / no imported recipes — shared coffee+cocktail catalog not provisioned yet. */
+const isCatalogEmpty = computed(() => {
+    return cocktails.value.length === 0 && totalActiveRefinements.value === 0 && !cafeTagId.value && !coffeeTagId.value;
+});
+
 const quickDrinkMode = computed<"all" | "coffee" | "cocktail" | "coffee-cocktail">(() => {
     const tags = activeFilters.value.tag_id.map(String);
     const hasMinAbv = activeFilters.value.abv && Number(activeFilters.value.abv.min) > 0;
@@ -1063,9 +1084,14 @@ watch(
     transition: all 0.15s ease;
 }
 
-.bar-coffee-pill:hover {
+.bar-coffee-pill:hover:not(:disabled) {
     border-color: #b45309;
     color: #92400e;
+}
+
+.bar-coffee-pill:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .bar-coffee-pill--active {
