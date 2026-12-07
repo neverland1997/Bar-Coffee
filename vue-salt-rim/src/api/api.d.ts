@@ -4776,6 +4776,11 @@ export interface components {
              */
             is_password_login_enabled: boolean;
             /**
+             * @description Whether anonymous self-registration is currently allowed (includes first-admin bootstrap when no users exist)
+             * @example false
+             */
+            is_registration_enabled?: boolean;
+            /**
              * @description Whether AI features are enabled
              * @example true
              */
@@ -4819,6 +4824,17 @@ export interface components {
              * @example admin@example.com
              */
             email: string;
+            /**
+             * @description Required when creating a new account that does not already exist
+             * @example Household Member
+             */
+            name?: string;
+            /**
+             * Format: password
+             * @description Required when creating a new account that does not already exist
+             * @example password
+             */
+            password?: string;
         };
         UtensilRequest: {
             /** @example Shaker */

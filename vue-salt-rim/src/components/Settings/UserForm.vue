@@ -6,6 +6,17 @@
             <label class="form-label form-label--required" for="email">{{ $t("email") }}:</label>
             <input id="email" v-model="user.email" class="form-input" type="email" :disabled="user.id != null" required />
         </div>
+        <template v-if="isCreating">
+            <div class="form-group">
+                <label class="form-label form-label--required" for="display-name">{{ $t("users.display-name") }}:</label>
+                <input id="display-name" v-model="user.name" class="form-input" type="text" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label form-label--required" for="password">{{ $t("password") }}:</label>
+                <input id="password" v-model="user.password" class="form-input" type="password" minlength="5" required />
+                <p class="form-input-hint">{{ $t("users.provision-hint") }}</p>
+            </div>
+        </template>
         <div class="form-group">
             <label class="form-label">{{ $t("users.role") }}:</label>
             <div class="user-roles">
@@ -20,15 +31,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import BarAssistantClient from "@/api/BarAssistantClient";
 import OverlayLoader from "@/components/OverlayLoader.vue";
 import SaltRimRadio from "@/components/SaltRimRadio.vue";
 import { useSaltRimToast } from "@/composables/toast";
 
-type User = { id?: number; email?: string; role?: { id?: number | null } };
-type UserState = { id?: number; email?: string; role: { id?: number | null } };
+type User = { id?: number; email?: string; name?: string; role?: { id?: number | null } };
+type UserState = { id?: number; email?: string; name?: string; password?: string; role: { id?: number | null } };
 
 const props = withDefaults(defineProps<{ sourceUser?: User; dialogTitle?: string }>(), {
     sourceUser: () => ({ role: {} }),
@@ -41,6 +52,7 @@ const emit = defineEmits<{ userDialogClosed: [] }>();
 
 const isLoading = ref(false);
 const user = ref<UserState>({ ...props.sourceUser, role: props.sourceUser?.role ?? {} });
+const isCreating = computed(() => user.value.id == null);
 const roles = [
     { id: 1, name: t("roles.name.Admin"), description: t("roles.description.Admin") },
     { id: 3, name: t("roles.name.General"), description: t("roles.description.General") },
@@ -82,6 +94,8 @@ function submit() {
     } else {
         const postData = {
             email: user.value.email ?? "",
+            name: user.value.name || undefined,
+            password: user.value.password || undefined,
             role_id: roleId,
         };
 
@@ -91,7 +105,7 @@ function submit() {
                 emit("userDialogClosed");
             })
             .catch(() => {
-                toast.error("Unable to add a member. Make sure the user exists and is not already a member.");
+                toast.error(t("users.add-error"));
             })
             .finally(() => {
                 isLoading.value = false;
@@ -105,6 +119,12 @@ function submit() {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--gap-size-2);
+}
+
+.form-input-hint {
+    margin: 0.35rem 0 0;
+    font-size: 0.85rem;
+    opacity: 0.75;
 }
 
 @media (max-width: 450px) {

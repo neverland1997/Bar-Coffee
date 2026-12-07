@@ -135,13 +135,15 @@
     "users": {
         "title": "Members",
         "add": "Add member",
-        "confirm-delete": "This will permanently delete member with name \"{name}\".",
-        "delete-success": "Member deleted successfully",
+        "confirm-delete": "Remove \"{name}\" from this bar? They will no longer be able to access it.",
+        "delete-success": "Member removed from bar",
         "edit": "Edit member",
         "update-success": "Member updated successfully.",
         "role": "Role",
         "display-name": "Display name",
-        "add-success": "Member added successfully."
+        "add-success": "Member added successfully.",
+        "add-error": "Unable to add member. Check the email is unused (or already registered), and provide a name and password for new accounts.",
+        "provision-hint": "Creates a login for this household. Share the email and password privately."
     },
     "filters": "Filters",
     "sort": "Sort by",
@@ -316,6 +318,8 @@
     },
     "print": "Print",
     "register": "Register",
+    "register-first-admin": "Create first admin",
+    "register-first-admin-hint": "No accounts yet. This creates the household admin. Afterward, only that admin can add users.",
     "login": "Login",
     "status": "Status",
     "passwords-not-match": "Passwords do not match",

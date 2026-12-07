@@ -16,7 +16,7 @@ services:
       APP_ENV: "production"
       APP_DEBUG: "false"
       DEFAULT_LOCALE: "${DEFAULT_LOCALE:-zh-CN}"
-      ALLOW_REGISTRATION: "${ALLOW_REGISTRATION:-true}"
+      ALLOW_REGISTRATION: "${ALLOW_REGISTRATION:-false}"
       ENABLE_BILLING: "false"
       # 后端内置 Nginx 直接加载你的阿里云域名 SSL 证书
       SSL_MODE: "full"

@@ -106,13 +106,15 @@
     "users": {
         "title": "用户",
         "add": "添加用户",
-        "confirm-delete": "将永久删除名为 \"{name}\" 的用户。",
-        "delete-success": "用户删除成功",
+        "confirm-delete": "将「{name}」移出本吧台？对方将无法再访问。",
+        "delete-success": "已从吧台移除用户",
         "edit": "编辑用户",
         "update-success": "用户更新成功。",
         "role": "酒吧角色",
         "display-name": "显示名称",
-        "add-success": "用户添加成功。"
+        "add-success": "用户添加成功。",
+        "add-error": "无法添加用户。请确认邮箱未被占用（或已注册），新建账号需填写姓名和密码。",
+        "provision-hint": "为家庭成员创建登录账号，请私下告知对方邮箱和密码。"
     },
     "filters": "筛选器",
     "sort": "排序方式",
@@ -273,6 +275,8 @@
     },
     "print": "打印",
     "register": "注册",
+    "register-first-admin": "创建首位管理员",
+    "register-first-admin-hint": "当前还没有账号。这里创建家庭管理员；之后只能由管理员添加其他用户。",
     "login": "登录",
     "status": "状态",
     "passwords-not-match": "密码不匹配",

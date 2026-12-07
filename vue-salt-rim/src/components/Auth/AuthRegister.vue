@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import BarAssistantClient from "@/api/BarAssistantClient";
 import OverlayLoader from "./../OverlayLoader.vue";
 import SiteLogo from "./../Layout/SiteLogo.vue";
@@ -19,6 +19,19 @@ const email = ref<string | null>(null);
 const password = ref<string | null>(null);
 const passwordRepeat = ref<string | null>(null);
 const name = ref<string | null>(null);
+
+onMounted(async () => {
+    try {
+        const server = (await BarAssistantClient.getServerVersion())?.data;
+        if (server && server.is_registration_enabled === false) {
+            router.replace({ name: "login" });
+        }
+    } catch {
+        if (window.srConfig.ALLOW_REGISTRATION === "false") {
+            router.replace({ name: "login" });
+        }
+    }
+});
 
 async function register() {
     if (password.value !== passwordRepeat.value) {
@@ -53,7 +66,8 @@ async function register() {
         <SiteLogo></SiteLogo>
         <form @submit.prevent="register">
             <OverlayLoader v-if="isLoading"></OverlayLoader>
-            <h2 style="margin-bottom: 1rem">{{ t("register") }}</h2>
+            <h2 style="margin-bottom: 1rem">{{ window.srConfig.ALLOW_REGISTRATION === "false" ? t("register-first-admin") : t("register") }}</h2>
+            <p v-if="window.srConfig.ALLOW_REGISTRATION === 'false'" style="margin-bottom: 1rem; opacity: 0.8">{{ t("register-first-admin-hint") }}</p>
             <div class="form-group">
                 <label class="form-label form-label--required" for="email">{{ t("email") }}:</label>
                 <input id="email" v-model="email" class="form-input" type="email" required />

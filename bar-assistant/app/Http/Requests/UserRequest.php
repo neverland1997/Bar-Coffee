@@ -30,6 +30,9 @@ class UserRequest extends FormRequest
         return [
             'role_id' => ['required', 'integer', new Enum(UserRoleEnum::class)],
             'email' => ['required', 'string', 'email', 'max:255'],
+            // Required only when provisioning a brand-new account (see MemberController::store).
+            'name' => ['nullable', 'string', 'max:255'],
+            'password' => ['nullable', 'string', 'min:5', 'max:255'],
         ];
     }
 }

@@ -106,6 +106,43 @@ class MemberControllerTest extends TestCase
         $this->assertNotEmpty($response->headers->get('Location'));
     }
 
+    public function test_admin_can_provision_new_user_as_member(): void
+    {
+        $this->withHeader('Bar-Assistant-Bar-Id', '1');
+
+        $response = $this->postJson('/api/members', [
+            'email' => 'new-household@example.com',
+            'name' => 'Household Friend',
+            'password' => 'secret-pass',
+            'role_id' => UserRoleEnum::General->value,
+        ]);
+
+        $response->assertCreated();
+        $this->assertDatabaseHas('users', [
+            'email' => 'new-household@example.com',
+            'name' => 'Household Friend',
+        ]);
+        $this->assertDatabaseHas('bar_memberships', [
+            'bar_id' => 1,
+            'user_role_id' => UserRoleEnum::General->value,
+        ]);
+    }
+
+    public function test_provision_new_user_requires_name_and_password(): void
+    {
+        $this->withHeader('Bar-Assistant-Bar-Id', '1');
+
+        $response = $this->postJson('/api/members', [
+            'email' => 'missing-fields@example.com',
+            'role_id' => UserRoleEnum::Guest->value,
+        ]);
+
+        $response->assertStatus(422);
+        $this->assertDatabaseMissing('users', [
+            'email' => 'missing-fields@example.com',
+        ]);
+    }
+
     public function test_add_member_forbidden_for_guest_member(): void
     {
         $membership = $this->setupBarMembership(UserRoleEnum::Guest);

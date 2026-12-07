@@ -76,6 +76,37 @@ class AuthControllerTest extends TestCase
         $response->assertHeader('Location');
     }
 
+    public function test_register_disabled_when_users_exist_and_flag_false(): void
+    {
+        Config::set('bar-assistant.allow_registration', false);
+        User::factory()->create();
+
+        $response = $this->postJson('/api/auth/register', [
+            'email' => 'stranger@test.com',
+            'password' => 'test-password',
+            'name' => 'Stranger',
+        ]);
+
+        $response->assertNotFound();
+    }
+
+    public function test_register_bootstrap_allowed_when_no_users_even_if_flag_false(): void
+    {
+        Config::set('bar-assistant.allow_registration', false);
+
+        $response = $this->postJson('/api/auth/register', [
+            'email' => 'first-admin@test.com',
+            'password' => 'test-password',
+            'name' => 'First Admin',
+        ]);
+
+        $response->assertCreated();
+        $this->assertDatabaseHas('users', [
+            'email' => 'first-admin@test.com',
+            'name' => 'First Admin',
+        ]);
+    }
+
     public function test_register_response_sends_confirm_email(): void
     {
         Mail::fake();
@@ -228,6 +259,8 @@ class AuthControllerTest extends TestCase
 
     public function test_register_rate_limiting(): void
     {
+        Config::set('bar-assistant.allow_registration', true);
+
         // Send 5 requests - all should succeed (within limit)
         for ($i = 0; $i < 5; $i++) {
             $response = $this->postJson('/api/auth/register', [

@@ -33,6 +33,8 @@ docker compose up -d --build
 
 ### 4. 访问 & 添加到 iPhone 主屏幕（PWA）
 1. 在 iPhone **Safari** 中打开：`https://你的域名:1443`
-2. 注册你的账号，创建吧台时勾选导入内置数据（即可一键导入全部鸡尾酒 + 25 款意式咖啡）。
-3. 注册完成后，将 `.env` 中 `ALLOW_REGISTRATION=false`，执行 `docker compose up -d` 锁定私用。
+2. **首次部署**：库中尚无用户时，登录页会显示「创建首位管理员」——用它注册家庭管理员账号，再创建吧台并勾选导入内置数据（鸡尾酒 + 意式咖啡）。
+3. **之后仅管理员加号**：公开自助注册默认关闭（`ALLOW_REGISTRATION=false`）。管理员登录后到 **设置 → 用户**，填写邮箱 / 显示名 / 密码 / 角色即可为家人开通账号；也可把已有邮箱加入吧台。移出吧台即撤销其访问。
 4. 在 Safari 底部点 **分享 → 添加到主屏幕**，即可获得带定制日系插画图标的 **Bar & Coffee** 全屏独立 App。
+
+如需彻底删除某账号及其创建的数据，可在容器内执行：`php artisan bar:delete-user email@example.com`。
